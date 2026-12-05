@@ -1,8 +1,11 @@
 // Lehesepp template: open/closed line and today's hours row, in Tallinn time.
 // <p data-status data-hours='[null,[10,18],...]'>: Sunday first; [open, close] in whole hours, null = closed.
 (function () {
-  var d = document, en = d.documentElement.lang === 'en';
-  var s = en
+  var d = document, lang = d.documentElement.lang;
+  var s = lang === 'ru'
+    ? { open: 'Открыто', closes: 'закрывается в {t}', closed: 'Закрыто', today: 'откроется сегодня в {t}', tomorrow: 'откроется завтра в {t}', on: 'откроется {d} в {t}',
+        days: ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'] }
+    : lang === 'en'
     ? { open: 'Open now', closes: 'closes at {t}', closed: 'Closed', today: 'opens today at {t}', tomorrow: 'opens tomorrow at {t}', on: 'opens {d} at {t}',
         days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] }
     : { open: 'Avatud', closes: 'suletakse kell {t}', closed: 'Suletud', today: 'avatakse täna kell {t}', tomorrow: 'avatakse homme kell {t}', on: 'avatakse {d} kell {t}',
@@ -11,7 +14,7 @@
   var get = function (t) { return p.find(function (x) { return x.type === t; }).value; };
   var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
   var min = +get('hour') * 60 + +get('minute');
-  var t = function (h) { return h + (en ? ':00' : '.00'); };
+  var t = function (h) { return h + (lang === 'en' || lang === 'ru' ? ':00' : '.00'); };
 
   function status(hours) {
     var h = hours[day];
